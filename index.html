@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV-Agent — Intelligent Multi-Agent CV Analyzer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CV</div>
+      <div class="brand-text">
+        <h1>CV-Agent</h1>
+        <span>MULTI-AGENT AI ANALYZER</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-page="analyze">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg>
+        Analyze CV
+      </button>
+      <button class="nav-item" data-page="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Analysis History
+      </button>
+      <button class="nav-item" data-page="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+        Reports
+      </button>
+      <button class="nav-item" data-page="agents">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1"/></svg>
+        AI Agents
+      </button>
+      <div class="nav-divider"></div>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>
+        Settings
+      </button>
+      <button class="nav-item" data-page="help">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r=".3" fill="currentColor"/></svg>
+        Help
+      </button>
+    </nav>
+    <div class="sys-status">
+      <h4>AI System Status</h4>
+      <div class="sys-row"><span class="sys-dot"></span> All agents operational</div>
+      <div class="sys-row"><span class="sys-dot"></span> LLM service connected</div>
+      <div class="sys-row"><span class="sys-dot"></span> API connected</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" id="hamburger">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1E32" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">CV-Agent / <b id="crumbLabel">Dashboard</b></div>
+      </div>
+      <div class="avatar">HH</div>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div class="page" id="page-dashboard">
+      <div class="page-head">
+        <h2>Welcome to CV-Agent</h2>
+        <p>Analyze your CV with our multi-agent AI system.</p>
+      </div>
+      <button class="btn btn-primary" onclick="goPage('analyze')" style="margin-bottom:26px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v18M3 12h18"/></svg>
+        Analyze New CV
+      </button>
+
+      <div class="stat-grid">
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:#EEF0FE;color:var(--indigo);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <div class="label">CVs Analyzed</div>
+          <div class="value">24</div>
+          <div class="delta">↑ 4 this month</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:var(--success-bg);color:var(--success);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l4-4 4 4 4-6 6 6"/></svg>
+          </div>
+          <div class="label">Avg CV Score</div>
+          <div class="value">82%</div>
+          <div class="delta">↑ 3% vs last month</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:var(--warn-bg);color:var(--warn);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v-2M16 4v-2"/></svg>
+          </div>
+          <div class="label">Avg ATS Score</div>
+          <div class="value">78%</div>
+          <div class="delta">↑ 1% vs last month</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:#F1EBFE;color:var(--violet);">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="label">Job Match Rate</div>
+          <div class="value">85%</div>
+          <div class="delta">↑ 6% vs last month</div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>Recent Analysis</h3><button class="btn btn-ghost btn-sm" onclick="goPage('history')">View all</button></div>
+      <div class="card">
+        <table>
+          <thead><tr><th>CV</th><th>Date</th><th>CV Score</th><th>ATS Score</th><th>Job Match</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="filename-cell"><div class="file-ico">📄</div>Hassnain_Haider_CV.pdf</div></td>
+              <td>Aug 17</td>
+              <td><span class="score-pill score-good">85</span></td>
+              <td><span class="score-pill score-mid">78</span></td>
+              <td><span class="score-pill score-good">90</span></td>
+              <td><span class="status-badge status-completed">✓ Completed</span></td>
+              <td><button class="btn btn-ghost btn-sm" onclick="goPage('results')">View Report</button></td>
+            </tr>
+            <tr>
+              <td><div class="filename-cell"><div class="file-ico">📄</div>Software_Engineer_CV.pdf</div></td>
+              <td>Aug 15</td>
+              <td><span class="score-pill score-good">82</span></td>
+              <td><span class="score-pill score-good">84</span></td>
+              <td><span class="score-pill score-good">87</span></td>
+              <td><span class="status-badge status-completed">✓ Completed</span></td>
+              <td><button class="btn btn-ghost btn-sm" onclick="goPage('results')">View Report</button></td>
+            </tr>
+            <tr>
+              <td><div class="filename-cell"><div class="file-ico">📄</div>Junior_Dev_Resume.docx</div></td>
+              <td>Aug 10</td>
+              <td><span class="score-pill score-mid">64</span></td>
+              <td><span class="score-pill score-low">55</span></td>
+              <td><span class="score-pill score-mid">61</span></td>
+              <td><span class="status-badge status-completed">✓ Completed</span></td>
+              <td><button class="btn btn-ghost btn-sm" onclick="goPage('results')">View Report</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= ANALYZE CV ================= -->
+    <div class="page" id="page-analyze" style="display:none;">
+      <div class="page-head"><h2>Analyze CV</h2><p>Upload your CV and let our specialist AI agents evaluate it.</p></div>
+
+      <div class="upload-grid">
+        <div class="card pad">
+          <h3 style="font-size:15px;margin-bottom:4px;">Upload Your CV</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Upload your CV in PDF or DOCX format. Our AI agents will analyze your profile.</p>
+
+          <div class="dropzone" id="dropzone" onclick="simulateUpload()">
+            <div class="ico-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+            </div>
+            <h4>Drag & Drop your CV here</h4>
+            <p>or <b style="color:var(--indigo);">Browse Files</b></p>
+            <div class="hint">PDF, DOCX — Maximum 10 MB</div>
+          </div>
+
+          <div class="file-card" id="fileCard" style="display:none;">
+            <div class="file-ico">📄</div>
+            <div class="meta">
+              <b>Hassnain_Haider_CV.docx</b>
+              <span>1.2 MB</span>
+              <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%;"></div></div>
+            </div>
+            <button class="icon-btn" onclick="event.stopPropagation(); resetUpload();">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <h3 style="font-size:15px;margin:26px 0 4px;">Target Job Description</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Paste the job description to calculate how well your CV matches the position.</p>
+          <textarea class="jd-textarea" placeholder="Paste job description here...">Full-Stack Developer Intern — React.js, Node.js, Express.js, MongoDB, REST APIs. Fresh graduates and students welcome.</textarea>
+          <div class="toggle-row">
+            <span>Analyze without Job Description</span>
+            <button class="switch" onclick="this.classList.toggle('on')"></button>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <h3 style="font-size:15px;margin-bottom:14px;">Analysis Options</h3>
+          <div class="opt-row">
+            <div class="opt-label"><div class="opt-icon">📋</div>CV Structure Analysis</div>
+            <button class="switch on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="opt-row">
+            <div class="opt-label"><div class="opt-icon">🎯</div>ATS Compatibility</div>
+            <button class="switch on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="opt-row">
+            <div class="opt-label"><div class="opt-icon">🔗</div>Job Matching</div>
+            <button class="switch on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="opt-row">
+            <div class="opt-label"><div class="opt-icon">📊</div>Skills Gap Analysis</div>
+            <button class="switch on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="opt-row">
+            <div class="opt-label"><div class="opt-icon">💡</div>Improvement Recommendations</div>
+            <button class="switch on" onclick="this.classList.toggle('on')"></button>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:22px; padding:13px;" onclick="startProcessing()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M19 15l.7 2.1L22 18l-2.3.9L19 21l-.7-2.1L16 18l2.3-.9L19 15z"/></svg>
+            Analyze CV with AI Agents
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PROCESSING ================= -->
+    <div class="page" id="page-processing" style="display:none;">
+      <div class="page-head" style="text-align:center;">
+        <h2>Analyzing Your CV</h2>
+        <p>Our AI agents are reviewing your profile...</p>
+      </div>
+
+      <div class="agent-flow">
+        <div class="flow-node"><div class="flow-dot done">✓</div>CV Uploaded</div>
+        <div class="flow-line done"></div>
+        <div class="flow-node"><div class="flow-dot done">✓</div>Text Extraction</div>
+        <div class="flow-line done"></div>
+        <div class="flow-node"><div class="flow-dot active" id="fdot1">1</div>Structure Agent</div>
+        <div class="flow-line" id="fline1"></div>
+        <div class="flow-node"><div class="flow-dot" id="fdot2">2</div>ATS Agent</div>
+        <div class="flow-line" id="fline2"></div>
+        <div class="flow-node"><div class="flow-dot" id="fdot3">3</div>Job Match Agent</div>
+        <div class="flow-line" id="fline3"></div>
+        <div class="flow-node"><div class="flow-dot" id="fdot4">◆</div>Orchestrator</div>
+      </div>
+
+      <div class="agent-grid">
+        <div class="card agent-card">
+          <div class="a-icon" style="background:#EEF0FE;color:var(--indigo);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          </div>
+          <h4>CV Structure Agent</h4>
+          <span class="badge">Strategy Pattern</span>
+          <div class="status-badge status-processing" id="stat1" style="margin-bottom:10px;"><span class="spinner"></span> Analyzing</div>
+          <ul>
+            <li>◦ Education</li><li>◦ Skills</li><li>◦ Experience</li><li>◦ Projects</li><li>◦ Certifications</li><li>◦ Missing sections</li>
+          </ul>
+        </div>
+        <div class="card agent-card">
+          <div class="a-icon" style="background:var(--warn-bg);color:var(--warn);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg>
+          </div>
+          <h4>ATS Analysis Agent</h4>
+          <span class="badge">Decorator Pattern</span>
+          <div class="status-badge" id="stat2" style="margin-bottom:10px; background:#F0F1F6; color:var(--muted);">Waiting</div>
+          <ul>
+            <li>◦ Keywords</li><li>◦ Formatting</li><li>◦ ATS compatibility</li><li>◦ Section structure</li><li>◦ Readability</li>
+          </ul>
+        </div>
+        <div class="card agent-card">
+          <div class="a-icon" style="background:#F1EBFE;color:var(--violet);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h4>Job Matching Agent</h4>
+          <span class="badge">Adapter Pattern</span>
+          <div class="status-badge" id="stat3" style="margin-bottom:10px; background:#F0F1F6; color:var(--muted);">Waiting</div>
+          <ul>
+            <li>◦ Required skills</li><li>◦ Matching skills</li><li>◦ Missing skills</li><li>◦ Job compatibility</li>
+          </ul>
+        </div>
+        <div class="card agent-card" style="background:var(--grad); color:#fff; border:none;">
+          <div class="a-icon" style="background:rgba(255,255,255,.15);color:#fff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v1"/></svg>
+          </div>
+          <h4 style="color:#fff;">AI Orchestrator</h4>
+          <span class="badge" style="background:rgba(255,255,255,.2); color:#fff;">Coordinator</span>
+          <div class="status-badge" id="stat4" style="margin-bottom:10px; background:rgba(255,255,255,.15); color:#fff;">Waiting</div>
+          <p style="font-size:12px; opacity:.9; margin:0;">Collecting specialist results and generating final recommendations.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= RESULTS ================= -->
+    <div class="page" id="page-results" style="display:none;">
+      <div class="page-head">
+        <h2>CV Analysis Report</h2>
+        <p>Hassnain_Haider_CV.docx &nbsp;·&nbsp; <span style="color:var(--success);font-weight:600;">✓ Analysis completed successfully</span></p>
+      </div>
+
+      <div class="card score-hero">
+        <div class="ring-wrap">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="64" stroke="#F0F1F6" stroke-width="12" fill="none"/>
+            <circle cx="75" cy="75" r="64" stroke="url(#gradring)" stroke-width="12" fill="none" stroke-linecap="round"
+              stroke-dasharray="402" stroke-dashoffset="60"/>
+            <defs><linearGradient id="gradring" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs>
+          </svg>
+          <div class="ring-label"><b>85</b><span>/ 100</span></div>
+        </div>
+        <div>
+          <h3 style="font-size:17px;">Overall CV Score</h3>
+          <p style="color:var(--muted); font-size:13px; margin-top:4px;">Strong CV with some areas for improvement</p>
+          <div class="sub-scores">
+            <div class="sub-score"><div class="n" style="color:var(--success);">88</div><div class="l">CV Structure</div></div>
+            <div class="sub-score"><div class="n" style="color:var(--warn);">78</div><div class="l">ATS Compatibility</div></div>
+            <div class="sub-score"><div class="n" style="color:var(--success);">90</div><div class="l">Job Match</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>Specialist Agent Analysis</h3></div>
+
+      <!-- Agent 1 -->
+      <div class="card agent-result open">
+        <div class="agent-result-head" onclick="toggleAgent(this)">
+          <div class="a-icon" style="background:#EEF0FE;color:var(--indigo);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <div class="info">
+            <h4>CV Structure Agent <span class="badge">Strategy Pattern</span></h4>
+            <span class="status-badge status-completed" style="margin-top:5px;">✓ Completed</span>
+          </div>
+          <div class="rscore" style="color:var(--success);">88/100</div>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="agent-result-body">
+          <div class="agent-result-body-in">
+            <div class="finding-col">
+              <h5>Sections Detected</h5>
+              <ul>
+                <li><span style="color:var(--success);">✓</span> Contact Information</li>
+                <li><span style="color:var(--success);">✓</span> Professional Summary</li>
+                <li><span style="color:var(--success);">✓</span> Education</li>
+                <li><span style="color:var(--success);">✓</span> Technical Skills</li>
+                <li><span style="color:var(--success);">✓</span> Projects</li>
+                <li><span style="color:var(--success);">✓</span> Experience</li>
+                <li><span style="color:var(--warn);">⚠</span> Certifications</li>
+              </ul>
+              <h5>Strengths</h5>
+              <ul>
+                <li>• Clear education section</li>
+                <li>• Good technical skills section</li>
+                <li>• Projects are relevant</li>
+              </ul>
+            </div>
+            <div class="finding-col">
+              <h5>Issues</h5>
+              <ul>
+                <li><span style="color:var(--warn);">⚠</span> Certifications section is missing</li>
+                <li><span style="color:var(--warn);">⚠</span> Professional summary could be more concise</li>
+              </ul>
+              <h5>Recommendations</h5>
+              <ul>
+                <li>→ Add relevant certifications</li>
+                <li>→ Improve summary wording</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 2 -->
+      <div class="card agent-result">
+        <div class="agent-result-head" onclick="toggleAgent(this)">
+          <div class="a-icon" style="background:var(--warn-bg);color:var(--warn);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg>
+          </div>
+          <div class="info">
+            <h4>ATS Analysis Agent <span class="badge">Decorator Pattern</span></h4>
+            <span class="status-badge status-completed" style="margin-top:5px;">✓ Completed</span>
+          </div>
+          <div class="rscore" style="color:var(--warn);">78/100</div>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="agent-result-body">
+          <div class="agent-result-body-in">
+            <div class="finding-col">
+              <h5>ATS Strengths</h5>
+              <ul>
+                <li><span style="color:var(--success);">✓</span> Standard section headings</li>
+                <li><span style="color:var(--success);">✓</span> Technical skills detected</li>
+                <li><span style="color:var(--success);">✓</span> Simple document structure</li>
+              </ul>
+              <h5>ATS Issues</h5>
+              <ul>
+                <li><span style="color:var(--warn);">⚠</span> Some important keywords are missing</li>
+                <li><span style="color:var(--warn);">⚠</span> Skills could be better aligned with target job</li>
+                <li><span style="color:var(--warn);">⚠</span> Some descriptions lack measurable achievements</li>
+              </ul>
+            </div>
+            <div class="finding-col">
+              <h5>Recommended Keywords</h5>
+              <div class="chip-row">
+                <span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span>
+                <span class="chip">REST API</span><span class="chip">MongoDB</span><span class="chip">Git</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 3 -->
+      <div class="card agent-result">
+        <div class="agent-result-head" onclick="toggleAgent(this)">
+          <div class="a-icon" style="background:#F1EBFE;color:var(--violet);">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="info">
+            <h4>Job Matching Agent <span class="badge">Adapter Pattern</span></h4>
+            <span class="status-badge status-completed" style="margin-top:5px;">✓ Completed</span>
+          </div>
+          <div class="rscore" style="color:var(--success);">90/100</div>
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="agent-result-body">
+          <div class="agent-result-body-in">
+            <div class="finding-col">
+              <h5>Matching Skills</h5>
+              <ul>
+                <li><span style="color:var(--success);">✓</span> React.js</li>
+                <li><span style="color:var(--success);">✓</span> JavaScript</li>
+                <li><span style="color:var(--success);">✓</span> Node.js</li>
+                <li><span style="color:var(--success);">✓</span> MongoDB</li>
+                <li><span style="color:var(--success);">✓</span> HTML / CSS</li>
+              </ul>
+            </div>
+            <div class="finding-col">
+              <h5>Missing / Weak Skills</h5>
+              <ul>
+                <li><span style="color:var(--warn);">⚠</span> Express.js</li>
+                <li><span style="color:var(--warn);">⚠</span> REST API</li>
+                <li><span style="color:var(--warn);">⚠</span> Docker</li>
+              </ul>
+              <h5>Job Compatibility</h5>
+              <div class="skill-bar" style="margin-top:4px;"><div class="skill-bar-fill" style="width:90%; background:var(--success);"></div></div>
+              <div style="font-size:12px; color:var(--muted); margin-top:5px;">90% Job Match</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>Agent Workflow</h3></div>
+      <div class="card pad">
+        <div class="agent-flow" style="margin:6px 0 0;">
+          <div class="flow-node"><div class="flow-dot done">✓</div>CV Uploaded</div>
+          <div class="flow-line done"></div>
+          <div class="flow-node"><div class="flow-dot done">✓</div>Text Extraction</div>
+          <div class="flow-line done"></div>
+          <div class="flow-node"><div class="flow-dot done">✓</div>Structure Agent</div>
+          <div class="flow-line done"></div>
+          <div class="flow-node"><div class="flow-dot done">✓</div>ATS Agent</div>
+          <div class="flow-line done"></div>
+          <div class="flow-node"><div class="flow-dot done">✓</div>Job Match Agent</div>
+          <div class="flow-line done"></div>
+          <div class="flow-node"><div class="flow-dot done">✓</div>Orchestrator</div>
+          <div class="flow-line done"></div>
+          <div class="flow-node"><div class="flow-dot done">✓</div>Final Report</div>
+        </div>
+      </div>
+
+      <div class="final-report">
+        <h3>✨ AI Final Assessment</h3>
+        <p>Your CV is strong for a junior Full-Stack Developer position. The CV demonstrates good technical skills and relevant academic projects. However, the ATS score can be improved by adding job-specific keywords and measurable achievements.</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="section-title" style="margin-top:0;"><h3>Recommendations</h3></div>
+          <div class="rec-list">
+            <div class="card rec-item"><div class="rec-num">1</div><div><h5>Improve ATS Keywords</h5><p>Add keywords from the target job description where they genuinely match your experience.</p></div></div>
+            <div class="card rec-item"><div class="rec-num">2</div><div><h5>Strengthen Project Descriptions</h5><p>Add measurable outcomes and describe your individual contribution.</p></div></div>
+            <div class="card rec-item"><div class="rec-num">3</div><div><h5>Add Certifications</h5><p>Include relevant technical certifications if available.</p></div></div>
+            <div class="card rec-item"><div class="rec-num">4</div><div><h5>Improve Professional Summary</h5><p>Create a concise summary targeted toward the desired role.</p></div></div>
+            <div class="card rec-item"><div class="rec-num">5</div><div><h5>Add Missing Technical Skills</h5><p>Include relevant technologies only if you actually have experience with them.</p></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-title" style="margin-top:0;"><h3>Skills Analysis</h3></div>
+          <div class="card pad">
+            <div class="skill-block">
+              <h5>Strong Skills</h5>
+              <div class="skill-row"><span class="sname">React.js</span><div class="skill-bar"><div class="skill-bar-fill" style="width:92%;background:var(--success);"></div></div></div>
+              <div class="skill-row"><span class="sname">JavaScript</span><div class="skill-bar"><div class="skill-bar-fill" style="width:88%;background:var(--success);"></div></div></div>
+              <div class="skill-row"><span class="sname">HTML/CSS</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%;background:var(--success);"></div></div></div>
+              <div class="skill-row"><span class="sname">Python</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%;background:var(--success);"></div></div></div>
+            </div>
+            <div class="skill-block">
+              <h5>Moderate Skills</h5>
+              <div class="skill-row"><span class="sname">Node.js</span><div class="skill-bar"><div class="skill-bar-fill" style="width:60%;background:var(--warn);"></div></div></div>
+              <div class="skill-row"><span class="sname">Express.js</span><div class="skill-bar"><div class="skill-bar-fill" style="width:55%;background:var(--warn);"></div></div></div>
+              <div class="skill-row"><span class="sname">MongoDB</span><div class="skill-bar"><div class="skill-bar-fill" style="width:58%;background:var(--warn);"></div></div></div>
+            </div>
+            <div class="skill-block" style="margin-bottom:0;">
+              <h5>Recommended to Add</h5>
+              <div class="chip-row">
+                <span class="chip">REST APIs</span><span class="chip">Docker</span><span class="chip">Git/GitHub</span><span class="chip">Testing</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>Job Compatibility — 90% Match</h3></div>
+      <div class="card pad grid-2" style="display:grid;">
+        <div>
+          <h5 style="font-size:12px;text-transform:uppercase;color:var(--success);font-weight:700;margin-bottom:10px;">Matched Requirements</h5>
+          <ul style="list-style:none;padding:0;margin:0 0 16px;font-size:13px;">
+            <li style="padding:4px 0;">✓ React.js experience</li>
+            <li style="padding:4px 0;">✓ Full-stack project background</li>
+            <li style="padding:4px 0;">✓ Database familiarity</li>
+          </ul>
+        </div>
+        <div>
+          <h5 style="font-size:12px;text-transform:uppercase;color:var(--warn);font-weight:700;margin-bottom:10px;">Partially Matched</h5>
+          <ul style="list-style:none;padding:0;margin:0 0 16px;font-size:13px;">
+            <li style="padding:4px 0;">⚠ Express.js — limited use shown</li>
+            <li style="padding:4px 0;">⚠ REST API design experience</li>
+          </ul>
+        </div>
+        <div>
+          <h5 style="font-size:12px;text-transform:uppercase;color:var(--error);font-weight:700;margin-bottom:10px;">Missing Requirements</h5>
+          <ul style="list-style:none;padding:0;margin:0;font-size:13px;">
+            <li style="padding:4px 0;">✕ Docker / containerization</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:24px;">
+        <button class="btn btn-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 21h16"/></svg> Download Report</button>
+        <button class="btn btn-ghost" onclick="goPage('dashboard')">Back to Dashboard</button>
+      </div>
+    </div>
+
+    <!-- ================= HISTORY ================= -->
+    <div class="page" id="page-history" style="display:none;">
+      <div class="page-head"><h2>Analysis History</h2><p>All your previous CV analyses in one place.</p></div>
+
+      <div class="tabs">
+        <button class="tab active">All</button>
+        <button class="tab">Completed</button>
+        <button class="tab">Processing</button>
+        <button class="tab">Failed</button>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead><tr><th>CV Name</th><th>Date</th><th>Overall</th><th>ATS</th><th>Job Match</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="filename-cell"><div class="file-ico">📄</div>Hassnain_Haider_CV.pdf</div></td>
+              <td>Aug 17</td><td><span class="score-pill score-good">85</span></td><td><span class="score-pill score-mid">78</span></td><td><span class="score-pill score-good">90</span></td>
+              <td><span class="status-badge status-completed">✓ Completed</span></td>
+              <td style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm" onclick="goPage('results')">View</button><button class="btn btn-ghost btn-sm">⬇</button><button class="icon-btn">✕</button></td>
+            </tr>
+            <tr>
+              <td><div class="filename-cell"><div class="file-ico">📄</div>Software_Engineer_CV.pdf</div></td>
+              <td>Aug 15</td><td><span class="score-pill score-good">82</span></td><td><span class="score-pill score-good">84</span></td><td><span class="score-pill score-good">87</span></td>
+              <td><span class="status-badge status-completed">✓ Completed</span></td>
+              <td style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm" onclick="goPage('results')">View</button><button class="btn btn-ghost btn-sm">⬇</button><button class="icon-btn">✕</button></td>
+            </tr>
+            <tr>
+              <td><div class="filename-cell"><div class="file-ico">📄</div>Junior_Dev_Resume.docx</div></td>
+              <td>Aug 10</td><td><span class="score-pill score-mid">64</span></td><td><span class="score-pill score-low">55</span></td><td><span class="score-pill score-mid">61</span></td>
+              <td><span class="status-badge status-completed">✓ Completed</span></td>
+              <td style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm" onclick="goPage('results')">View</button><button class="btn btn-ghost btn-sm">⬇</button><button class="icon-btn">✕</button></td>
+            </tr>
+            <tr>
+              <td><div class="filename-cell"><div class="file-ico">📄</div>Intern_CV_draft2.pdf</div></td>
+              <td>Aug 6</td><td>—</td><td>—</td><td>—</td>
+              <td><span class="status-badge status-failed">✕ Failed</span></td>
+              <td style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm">Retry</button><button class="icon-btn">✕</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= REPORTS ================= -->
+    <div class="page" id="page-reports" style="display:none;">
+      <div class="page-head"><h2>Reports</h2><p>View, download, or share your generated CV reports.</p></div>
+      <div class="grid-2">
+        <div class="card pad">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div class="file-ico" style="width:38px;height:38px;">📄</div>
+            <div><b style="font-size:13.5px;">Hassnain_Haider_CV.pdf</b><div style="font-size:11.5px;color:var(--muted);">Generated Aug 17, 2026</div></div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Overall 85 · ATS 78 · Job Match 90 · Full agent breakdown & recommendations included.</p>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="goPage('results')">View</button>
+            <button class="btn btn-ghost btn-sm">Download PDF</button>
+            <button class="btn btn-ghost btn-sm">Share</button>
+          </div>
+        </div>
+        <div class="card pad">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div class="file-ico" style="width:38px;height:38px;">📄</div>
+            <div><b style="font-size:13.5px;">Software_Engineer_CV.pdf</b><div style="font-size:11.5px;color:var(--muted);">Generated Aug 15, 2026</div></div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Overall 82 · ATS 84 · Job Match 87 · Full agent breakdown & recommendations included.</p>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost btn-sm" onclick="goPage('results')">View</button>
+            <button class="btn btn-ghost btn-sm">Download PDF</button>
+            <button class="btn btn-ghost btn-sm">Share</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= AGENTS ================= -->
+    <div class="page" id="page-agents" style="display:none;">
+      <div class="page-head"><h2>AI Agents</h2><p>How CV-Agent's multi-agent architecture works.</p></div>
+
+      <div class="agent-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="card pad">
+          <div class="a-icon" style="background:#EEF0FE;color:var(--indigo);margin-bottom:12px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          </div>
+          <h4>CV Structure Agent</h4>
+          <span class="badge">Design Pattern: Strategy</span>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;">Analyzes the structure and completeness of the CV — checking sections, formatting, and organization.</p>
+        </div>
+        <div class="card pad">
+          <div class="a-icon" style="background:var(--warn-bg);color:var(--warn);margin-bottom:12px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg>
+          </div>
+          <h4>ATS Analysis Agent</h4>
+          <span class="badge">Design Pattern: Decorator</span>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;">Analyzes ATS compatibility, keyword coverage, formatting, and readability for applicant tracking systems.</p>
+        </div>
+        <div class="card pad">
+          <div class="a-icon" style="background:#F1EBFE;color:var(--violet);margin-bottom:12px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h4>Job Matching Agent</h4>
+          <span class="badge">Design Pattern: Adapter</span>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;">Converts CV information into a job-compatible format and compares it against job requirements.</p>
+        </div>
+      </div>
+
+      <div class="section-title"><h3>AI Orchestrator</h3></div>
+      <div class="card pad" style="background:var(--grad); color:#fff; border:none;">
+        <p style="font-size:13.5px; line-height:1.6; max-width:700px;">Coordinates all specialist agents, collects their individual results, and synthesizes them into one final, unified report with an overall score and prioritized recommendations.</p>
+      </div>
+
+      <div class="section-title"><h3>Architecture Flow</h3></div>
+      <div class="card">
+        <div class="arch-diagram">
+          <div class="arch-box">User</div><div class="arch-arrow">→</div>
+          <div class="arch-box">Orchestrator</div><div class="arch-arrow">→</div>
+          <div class="arch-box">Specialist Agents</div><div class="arch-arrow">→</div>
+          <div class="arch-box">Results</div><div class="arch-arrow">→</div>
+          <div class="arch-box">Orchestrator</div><div class="arch-arrow">→</div>
+          <div class="arch-box" style="background:var(--grad);color:#fff;border:none;">Final Report</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS / HELP (stub) ================= -->
+    <div class="page" id="page-settings" style="display:none;">
+      <div class="page-head"><h2>Settings</h2><p>Manage your account and analysis preferences.</p></div>
+      <div class="card pad empty">
+        <div class="ico-wrap">⚙️</div>
+        <h4 style="font-size:14px;margin-bottom:4px;">Settings panel</h4>
+        <p style="font-size:12.5px;">Account, notification, and default analysis-option preferences would live here.</p>
+      </div>
+    </div>
+    <div class="page" id="page-help" style="display:none;">
+      <div class="page-head"><h2>Help</h2><p>Guides and support for using CV-Agent.</p></div>
+      <div class="card pad empty">
+        <div class="ico-wrap">❓</div>
+        <h4 style="font-size:14px;margin-bottom:4px;">Help center</h4>
+        <p style="font-size:12.5px;">FAQs and support contact options would live here.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
